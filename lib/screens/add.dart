@@ -1,5 +1,5 @@
 // add.dart
-// ignore_for_file: camel_case_types, sized_box_for_whitespace, non_constant_identifier_names, avoid_unnecessary_containers, annotate_overrides, unused_field, deprecated_member_use, use_build_context_synchronously
+// ignore_for_file: camel_case_types, sized_box_for_whitespace, non_constant_identifier_names, avoid_unnecessary_containers, annotate_overrides, unused_field, deprecated_member_use, use_build_context_synchronously, depend_on_referenced_packages
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application/data/model/add_date.dart';
@@ -29,11 +29,13 @@ class _Add_ScreenState extends State<Add_Screen> {
   // Requested Deep Green Accent Color: RGB 255, 105, 128, 60
   static const Color deepGreenAccent = Color.fromARGB(255, 105, 128, 60);
 
-  static const Color cardLight = Colors.white; // White for Card background, input fields
+  static const Color cardLight =
+      Colors.white; // White for Card background, input fields
   // Set brightAccentLight to the requested deep green
   static const Color brightAccentLight = deepGreenAccent;
   static const Color mainTextLight = Colors.black; // Main text color
-  static const Color secondaryTextLight = Colors.black54; // Secondary text color
+  static const Color secondaryTextLight =
+      Colors.black54; // Secondary text color
 
   static const double cardRadius = 14.0;
   static const double padding = 18.0;
@@ -76,34 +78,64 @@ class _Add_ScreenState extends State<Add_Screen> {
         final bool darkMode = userBox.get('darkMode', defaultValue: false);
 
         // Dynamic Colors based on the desired look from Image 2 for Light Mode
-        final Color scaffoldBg = darkMode ? primaryDark : lightTanBg; // Light tan background
-        final Color mainCardBg = darkMode ? cardDark : cardLight; // White for the main card
+        final Color scaffoldBg = darkMode
+            ? primaryDark
+            : lightTanBg; // Light tan background
+        final Color mainCardBg = darkMode
+            ? cardDark
+            : cardLight; // White for the main card
 
         // Header specific colors (Set to lightTanBg for background, mainTextLight for title)
-        final Color headerBg = darkMode ? cardDark : lightTanBg; // Light tan header background
+        final Color headerBg = darkMode
+            ? cardDark
+            : lightTanBg; // Light tan header background
         // Change: Header title color is now Black in Light Mode
-        final Color headerTitleColor = darkMode ? mainTextDark : mainTextLight; // Black title text
-        final Color headerIconColor = darkMode ? amberHighlight : brightAccentLight; // Bright accent for icons (Green)
+        final Color headerTitleColor = darkMode
+            ? mainTextDark
+            : mainTextLight; // Black title text
+        final Color headerIconColor = darkMode
+            ? amberHighlight
+            : brightAccentLight; // Bright accent for icons (Green)
 
         // Input field specific colors
-        final Color inputFillColor = darkMode ? cardDark : cardLight; // White for text fields
+        final Color inputFillColor = darkMode
+            ? cardDark
+            : cardLight; // White for text fields
         // Change: Border color is now Deep Green
-        final Color inputBorderColor = darkMode ? secondaryTextDark.withOpacity(0.5) : brightAccentLight; // Deep Green border
+        final Color inputBorderColor = darkMode
+            ? secondaryTextDark.withOpacity(0.5)
+            : brightAccentLight; // Deep Green border
         // Change: Focus border color is now Deep Green
-        final Color inputFocusBorderColor = darkMode ? amberHighlight : brightAccentLight; // Deep Green focus border
+        final Color inputFocusBorderColor = darkMode
+            ? amberHighlight
+            : brightAccentLight; // Deep Green focus border
         // Change: Label focus color is now Deep Green
-        final Color labelFocusColor = darkMode ? amberHighlight : brightAccentLight; // Deep Green label when focused
+        final Color labelFocusColor = darkMode
+            ? amberHighlight
+            : brightAccentLight; // Deep Green label when focused
         // Change: Text color is Black
-        final Color inputTextColor = darkMode ? mainTextDark : mainTextLight; // Black text for input
-        final Color inputHintColor = darkMode ? secondaryTextDark : secondaryTextLight; // Black54 hint for input
+        final Color inputTextColor = darkMode
+            ? mainTextDark
+            : mainTextLight; // Black text for input
+        final Color inputHintColor = darkMode
+            ? secondaryTextDark
+            : secondaryTextLight; // Black54 hint for input
 
         // Save Button specific colors
         // Change: Start color is Deep Green
-        final Color saveButtonGradientStart = darkMode ? amberHighlight : brightAccentLight; // Deep Green for save button start
+        final Color saveButtonGradientStart = darkMode
+            ? amberHighlight
+            : brightAccentLight; // Deep Green for save button start
         // Change: End color is also Deep Green for solid color
-        final Color saveButtonGradientEnd = darkMode ? const Color(0xFFFFC000) : brightAccentLight; // Deep Green for solid color
-        final Color saveButtonTextColor = darkMode ? primaryDark : cardLight; // White text on save button
-        final Color saveButtonShadowColor = darkMode ? amberHighlight.withOpacity(0.3) : brightAccentLight.withOpacity(0.5); // Deep green shadow
+        final Color saveButtonGradientEnd = darkMode
+            ? const Color(0xFFFFC000)
+            : brightAccentLight; // Deep Green for solid color
+        final Color saveButtonTextColor = darkMode
+            ? primaryDark
+            : cardLight; // White text on save button
+        final Color saveButtonShadowColor = darkMode
+            ? amberHighlight.withOpacity(0.3)
+            : brightAccentLight.withOpacity(0.5); // Deep green shadow
 
         return Scaffold(
           backgroundColor: scaffoldBg,
@@ -236,11 +268,12 @@ class _Add_ScreenState extends State<Add_Screen> {
   ) {
     return GestureDetector(
       onTap: () async {
-        if (selectedItem == null || selctedItemi == null || amount_c.text.isEmpty || expalin_C.text.isEmpty) {
+        if (selectedItem == null ||
+            selctedItemi == null ||
+            amount_c.text.isEmpty ||
+            expalin_C.text.isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Please fill all fields."),
-            ),
+            const SnackBar(content: Text("Please fill all fields.")),
           );
           return;
         }
@@ -306,7 +339,9 @@ class _Add_ScreenState extends State<Add_Screen> {
     Color accentColor,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: padding * horizontalPaddingFactor),
+      padding: const EdgeInsets.symmetric(
+        horizontal: padding * horizontalPaddingFactor,
+      ),
       child: Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
@@ -330,7 +365,10 @@ class _Add_ScreenState extends State<Add_Screen> {
               firstDate: DateTime(2020),
               lastDate: DateTime(2200),
               builder: (context, child) {
-                final bool darkMode = userBox.get('darkMode', defaultValue: false);
+                final bool darkMode = userBox.get(
+                  'darkMode',
+                  defaultValue: false,
+                );
                 return Theme(
                   data: darkMode
                       ? ThemeData.dark().copyWith(
@@ -348,14 +386,16 @@ class _Add_ScreenState extends State<Add_Screen> {
                         )
                       : ThemeData.light().copyWith(
                           colorScheme: ColorScheme.light(
-                            primary: deepGreenAccent, // Header background (Deep Green)
+                            primary:
+                                deepGreenAccent, // Header background (Deep Green)
                             onPrimary: cardLight, // Header text (White)
                             surface: cardLight, // Dialog background (White)
                             onSurface: mainTextLight, // Text color (Black)
                           ),
                           textButtonTheme: TextButtonThemeData(
                             style: TextButton.styleFrom(
-                              foregroundColor: deepGreenAccent, // Button text color (Deep Green)
+                              foregroundColor:
+                                  deepGreenAccent, // Button text color (Deep Green)
                             ),
                           ),
                           dialogBackgroundColor: cardLight,
@@ -364,9 +404,8 @@ class _Add_ScreenState extends State<Add_Screen> {
                 );
               },
             );
-            if (newDate == null) return;
             setState(() {
-              date = newDate;
+              date = newDate!;
             });
           },
           child: Text(
@@ -391,12 +430,17 @@ class _Add_ScreenState extends State<Add_Screen> {
     Color accentColor,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: padding * horizontalPaddingFactor),
+      padding: const EdgeInsets.symmetric(
+        horizontal: padding * horizontalPaddingFactor,
+      ),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(cardRadius * 0.7),
-          border: Border.all(width: 2, color: inputBorderColor), // Deep Green border
+          border: Border.all(
+            width: 2,
+            color: inputBorderColor,
+          ), // Deep Green border
           color: inputFillColor, // White in Light Mode
         ),
         child: DropdownButton<String>(
@@ -412,19 +456,28 @@ class _Add_ScreenState extends State<Add_Screen> {
                   value: e,
                   child: Text(
                     e,
-                    style: TextStyle(fontSize: 17, color: inputTextColor), // Black in Light Mode
+                    style: TextStyle(
+                      fontSize: 17,
+                      color: inputTextColor,
+                    ), // Black in Light Mode
                   ),
                 ),
               )
               .toList(),
           hint: Text(
             'How (Income/Expense)',
-            style: TextStyle(color: inputHintColor, fontSize: 17), // Black54 in Light Mode
+            style: TextStyle(
+              color: inputHintColor,
+              fontSize: 17,
+            ), // Black54 in Light Mode
           ),
           dropdownColor: inputFillColor, // White dropdown menu background
           isExpanded: true,
           underline: Container(),
-          icon: Icon(Icons.arrow_downward, color: accentColor), // Deep Green in Light Mode
+          icon: Icon(
+            Icons.arrow_downward,
+            color: accentColor,
+          ), // Deep Green in Light Mode
         ),
       ),
     );
@@ -440,25 +493,37 @@ class _Add_ScreenState extends State<Add_Screen> {
     Color labelFocusColor,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: padding * horizontalPaddingFactor),
+      padding: const EdgeInsets.symmetric(
+        horizontal: padding * horizontalPaddingFactor,
+      ),
       child: TextField(
         keyboardType: TextInputType.number,
         focusNode: amount_,
         controller: amount_c,
         style: TextStyle(color: inputTextColor), // Black in Light Mode
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 15,
+            vertical: 15,
+          ),
           labelText: 'Amount',
           labelStyle: TextStyle(
-              fontSize: 17,
-              color: amount_.hasFocus ? labelFocusColor : inputHintColor), // Deep Green when focused, black54 otherwise
+            fontSize: 17,
+            color: amount_.hasFocus ? labelFocusColor : inputHintColor,
+          ), // Deep Green when focused, black54 otherwise
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(cardRadius * 0.7),
-            borderSide: BorderSide(width: 2, color: inputBorderColor), // Deep Green border
+            borderSide: BorderSide(
+              width: 2,
+              color: inputBorderColor,
+            ), // Deep Green border
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(cardRadius * 0.7),
-            borderSide: BorderSide(width: 2, color: inputFocusBorderColor), // Deep Green focus border
+            borderSide: BorderSide(
+              width: 2,
+              color: inputFocusBorderColor,
+            ), // Deep Green focus border
           ),
           fillColor: inputFillColor, // White field background
           filled: true,
@@ -477,24 +542,36 @@ class _Add_ScreenState extends State<Add_Screen> {
     Color labelFocusColor,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: padding * horizontalPaddingFactor),
+      padding: const EdgeInsets.symmetric(
+        horizontal: padding * horizontalPaddingFactor,
+      ),
       child: TextField(
         focusNode: ex,
         controller: expalin_C,
         style: TextStyle(color: inputTextColor), // Black in Light Mode
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 15,
+            vertical: 15,
+          ),
           labelText: 'Explain',
           labelStyle: TextStyle(
-              fontSize: 17,
-              color: ex.hasFocus ? labelFocusColor : inputHintColor), // Deep Green when focused, black54 otherwise
+            fontSize: 17,
+            color: ex.hasFocus ? labelFocusColor : inputHintColor,
+          ), // Deep Green when focused, black54 otherwise
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(cardRadius * 0.7),
-            borderSide: BorderSide(width: 2, color: inputBorderColor), // Deep Green border
+            borderSide: BorderSide(
+              width: 2,
+              color: inputBorderColor,
+            ), // Deep Green border
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(cardRadius * 0.7),
-            borderSide: BorderSide(width: 2, color: inputFocusBorderColor), // Deep Green focus border
+            borderSide: BorderSide(
+              width: 2,
+              color: inputFocusBorderColor,
+            ), // Deep Green focus border
           ),
           fillColor: inputFillColor, // White field background
           filled: true,
@@ -512,12 +589,17 @@ class _Add_ScreenState extends State<Add_Screen> {
     Color accentColor,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: padding * horizontalPaddingFactor),
+      padding: const EdgeInsets.symmetric(
+        horizontal: padding * horizontalPaddingFactor,
+      ),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(cardRadius * 0.7),
-          border: Border.all(width: 2, color: inputBorderColor), // Deep Green border
+          border: Border.all(
+            width: 2,
+            color: inputBorderColor,
+          ), // Deep Green border
           color: inputFillColor, // White in Light Mode
         ),
         child: DropdownButton<String>(
@@ -529,16 +611,20 @@ class _Add_ScreenState extends State<Add_Screen> {
                   child: Row(
                     children: [
                       Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: inputFillColor, // White for icon background
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          padding: const EdgeInsets.all(5),
-                          child: Image.asset('images/$e.png')),
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: inputFillColor, // White for icon background
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        padding: const EdgeInsets.all(5),
+                        child: Image.asset('images/$e.png'),
+                      ),
                       const SizedBox(width: 10),
-                      Text(e, style: TextStyle(fontSize: 17, color: inputTextColor)), // Black in Light Mode
+                      Text(
+                        e,
+                        style: TextStyle(fontSize: 17, color: inputTextColor),
+                      ), // Black in Light Mode
                     ],
                   ),
                 ),
@@ -549,25 +635,39 @@ class _Add_ScreenState extends State<Add_Screen> {
                 (e) => Row(
                   children: [
                     Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: inputFillColor, // White for icon background
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        padding: const EdgeInsets.all(5),
-                        child: Image.asset('images/$e.png')),
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: inputFillColor, // White for icon background
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: const EdgeInsets.all(5),
+                      child: Image.asset('images/$e.png'),
+                    ),
                     const SizedBox(width: 5),
-                    Text(e, style: TextStyle(color: inputTextColor, fontWeight: FontWeight.w500, fontSize: 17)), // Black in Light Mode
+                    Text(
+                      e,
+                      style: TextStyle(
+                        color: inputTextColor,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 17,
+                      ),
+                    ), // Black in Light Mode
                   ],
                 ),
               )
               .toList(),
-          hint: Text('Name (Category)', style: TextStyle(color: inputHintColor, fontSize: 17)), // Black54 in Light Mode
+          hint: Text(
+            'Name (Category)',
+            style: TextStyle(color: inputHintColor, fontSize: 17),
+          ), // Black54 in Light Mode
           dropdownColor: inputFillColor, // White dropdown menu background
           isExpanded: true,
           underline: Container(),
-          icon: Icon(Icons.arrow_downward, color: accentColor), // Deep Green in Light Mode
+          icon: Icon(
+            Icons.arrow_downward,
+            color: accentColor,
+          ), // Deep Green in Light Mode
           onChanged: (value) {
             setState(() {
               selectedItem = value!;
@@ -610,7 +710,10 @@ class _Add_ScreenState extends State<Add_Screen> {
                       onTap: () {
                         Navigator.of(context).pop();
                       },
-                      child: Icon(Icons.arrow_back, color: headerIconColor), // Deep Green for icons
+                      child: Icon(
+                        Icons.arrow_back,
+                        color: headerIconColor,
+                      ), // Deep Green for icons
                     ),
                     Text(
                       'Adding Transaction',
@@ -620,7 +723,10 @@ class _Add_ScreenState extends State<Add_Screen> {
                         color: headerTitleColor, // Black for title
                       ),
                     ),
-                    Icon(Icons.attach_file_outlined, color: headerIconColor), // Deep Green for icons
+                    Icon(
+                      Icons.attach_file_outlined,
+                      color: headerIconColor,
+                    ), // Deep Green for icons
                   ],
                 ),
               ),
